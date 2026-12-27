@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 12" width="1120" height="12" role="presentation">
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .pulse-line {
+        animation: slide 5.5s ease-in-out infinite;
+      }
+      @keyframes slide {
+        0%, 100% { transform: translateX(-220px); opacity: 0.35; }
+        50% { transform: translateX(220px); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-line { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect x="0" y="5.5" width="1120" height="1" fill="#27272a" opacity="0.75"/>
+  <rect class="pulse-line" x="340" y="5" width="440" height="2" rx="1" fill="url(#divGrad)"/>
+</svg>

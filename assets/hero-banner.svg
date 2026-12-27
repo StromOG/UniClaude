@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 220" width="1120" height="220" role="img" aria-label="UniClaude">
+  <defs>
+    <style>
+      .bg { fill: #0f0f0f; }
+      .frame { fill: none; stroke: #27272a; stroke-width: 1.5; }
+      .wordmark {
+        font: 800 54px/1 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        fill: #fafafa;
+        letter-spacing: -0.04em;
+      }
+      .accent { fill: #f43f5e; }
+      .tagline {
+        font: 400 17px/1.4 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        fill: #a1a1aa;
+        letter-spacing: -0.01em;
+      }
+      .chip { fill: #1c1417; stroke: #f43f5e; stroke-opacity: 0.45; stroke-width: 1; }
+      .chip-text { font: 600 11.5px/1 'JetBrains Mono', Consolas, monospace; fill: #fda4af; }
+      .wave { fill: none; stroke-linecap: round; }
+      .wave-a {
+        stroke: #f43f5e;
+        stroke-opacity: 0.35;
+        stroke-width: 2;
+        stroke-dasharray: 240 900;
+        animation: drift-a 8s linear infinite;
+      }
+      .wave-b {
+        stroke: #fb7185;
+        stroke-opacity: 0.25;
+        stroke-width: 1.5;
+        stroke-dasharray: 180 860;
+        animation: drift-b 11s linear infinite;
+      }
+      .pulse {
+        fill: #10b981;
+        animation: pulse 2.2s ease-in-out infinite;
+      }
+      .shimmer {
+        fill: url(#barGrad);
+        animation: shimmer 4.5s ease-in-out infinite;
+      }
+      @keyframes drift-a {
+        from { stroke-dashoffset: 1140; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes drift-b {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: 1040; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes shimmer {
+        0%, 100% { transform: translateX(-180px); opacity: 0.4; }
+        50% { transform: translateX(180px); opacity: 0.95; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wave-a, .wave-b, .pulse, .shimmer { animation: none; }
+      }
+    </style>
+    <radialGradient id="roseGlow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.18"/>
+      <stop offset="65%" stop-color="#f43f5e" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#0f0f0f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="1120" height="220" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect class="bg" width="1120" height="220"/>
+    <rect width="1120" height="220" fill="url(#roseGlow)"/>
+
+    <!-- Subtle animated FluxLines waves -->
+    <path class="wave wave-a" d="M -40 165 C 180 70, 340 215, 560 120 S 940 30, 1180 130"/>
+    <path class="wave wave-b" d="M -40 60 C 200 155, 380 10, 620 110 S 960 205, 1180 85"/>
+
+    <!-- Top status chip -->
+    <rect class="chip" x="458" y="28" width="204" height="26" rx="13"/>
+    <circle class="pulse" cx="478" cy="41" r="4"/>
+    <text class="chip-text" x="490" y="45">LOCAL GATEWAY · :8082</text>
+
+    <!-- Main wordmark -->
+    <text class="wordmark" x="560" y="122" text-anchor="middle">Uni<tspan class="accent">Claude</tspan></text>
+
+    <!-- Tagline -->
+    <text class="tagline" x="560" y="160" text-anchor="middle">
+      76 providers · 4-tier routing · Obsidian Vault RAG · Magpie groups · Windows native
+    </text>
+
+    <!-- Bottom animated shimmer hairline -->
+    <rect x="0" y="217" width="1120" height="3" fill="#18181b"/>
+    <rect class="shimmer" x="340" y="217" width="440" height="3" rx="1.5"/>
+  </g>
+  <rect class="frame" x="0.75" y="0.75" width="1118.5" height="218.5" rx="22"/>
+</svg>
