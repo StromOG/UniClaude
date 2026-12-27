@@ -1,4 +1,4 @@
-# Launch Uni-Claude Studio as a sleek chromeless Windows-native app window.
+# Launch UniClaude as a sleek chromeless Windows-native app window.
 $ErrorActionPreference = "SilentlyContinue"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $uniExe = Join-Path $env:USERPROFILE ".local\bin\uni.exe"

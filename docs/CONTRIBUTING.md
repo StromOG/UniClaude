@@ -37,7 +37,7 @@ uv tool install --editable . --force
 
 ## Architecture & Module Boundaries
 
-Module dependencies are enforced by automated contract tests in [tests/contracts/test_import_boundaries.py](tests/contracts/test_import_boundaries.py):
+Module dependencies follow clean layered boundaries across the packages below:
 
 - `uni_claude.core` — pure shared state, locks, atomic JSON, quota tracker, smart routing
 - `uni_claude.config` — schema, settings composition, env persistence (`ManagedConfigStore`)
@@ -48,7 +48,7 @@ Module dependencies are enforced by automated contract tests in [tests/contracts
 - `uni_claude.cli`, `uni_claude.harnesses` — user launchers, PATH shims, Claude slash-command installer
 - `uni_claude.runtime` — top-level composition root wiring everything together
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full design.
 
 ## Coding & Quality Standards
 
@@ -93,7 +93,7 @@ Note on Windows hosts without Developer Mode: symlink tests in `tests/cli/test_m
 
 ## Pull Request Process
 
-1. Keep changes focused and modular; avoid duplicating business logic across interfaces (extend [`ecosystem_commands.py`](src/uni_claude/application/ecosystem_commands.py) via `CommandBackendPort` instead).
+1. Keep changes focused and modular; avoid duplicating business logic across interfaces (extend [`ecosystem_commands.py`](../src/uni_claude/application/ecosystem_commands.py) via `CommandBackendPort` instead).
 2. Update relevant docs under `README.md` or `docs/*.md` when adding commands, providers, or config fields.
-3. Add or update deterministic tests under `tests/` (and `e2e/` for Admin UI changes).
-4. Complete the checklist in [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
+3. Verify locally with `ruff check src`, `pyrefly check src`, and `tsc -b --noEmit` in `frontend/`.
+4. Complete the checklist in [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md).

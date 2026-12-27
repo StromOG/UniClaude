@@ -38,6 +38,10 @@
 
 <br>
 
+<img src="assets/stats-strip.svg" alt="UniClaude Key Numbers" width="100%" />
+
+<br>
+
 <sub>Independent open-source project under <strong>AGPL-3.0-only</strong>. Not affiliated with or endorsed by Anthropic.</sub>
 
 </div>
@@ -54,38 +58,7 @@ Modern AI tools fragment your keys, models, and rate limits across dozens of con
 
 <br>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>&#x26A1; Instant Cross-Provider Failover</h3>
-      <p>Hits a <code>429</code> rate limit or <code>402</code> billing wall? UniClaude marks the slot blocked and skips straight to the next healthy provider in <strong>0ms</strong> — no retry storms, no dead silences.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>&#x1F3AF; 4-Tier Dynamic Model Routing</h3>
-      <p><code>Fable 5.2</code>, <code>Opus 5.5</code>, <code>Sonnet 5.5</code>, and <code>Haiku 5.5</code> automatically map to the smartest and fastest healthy models across your active keys, with full effort &amp; Ultracode support.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>&#x1F9E0; Obsidian Vault RAG &amp; AI Sources</h3>
-      <p>Connect your local Obsidian vault for token-efficient TF-IDF context injection, an interactive link graph, and NotebookLM-style <strong>Fast</strong> / <strong>Deep Research</strong> that auto-wires bidirectional <code>[[wikilinks]]</code>.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>&#x1F500; Magpie Routing Groups &amp; Profiles</h3>
-      <p>Filter <strong>76 providers</strong> by category (Vendors, Relays, Coding Plans, Local), snapshot full setups as one-click <strong>Profiles</strong>, and pool models into reusable <code>group/&lt;slug&gt;</code> failover chains.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>&#x1F5A5;&#xFE0F; Native Windows Launchers</h3>
-      <p>Tiny compiled <code>.exe</code> binaries with a sleek Carbon + Rose splash screen, silent background mode, system tray companion, GUI setup wizard, and reliable Windows login auto-start.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>&#x1F6E1;&#xFE0F; Zero-Token Fast-Path &amp; Privacy</h3>
-      <p>Exact-match response caching and local <code>/uni-*</code> command execution spend <strong>0 tokens</strong>. All configs, keys, notes, and logs stay strictly on your machine in <code>~/.uni-claude/</code>.</p>
-    </td>
-  </tr>
-</table>
+<img src="assets/feature-cards.svg" alt="UniClaude Core Capabilities" width="100%" />
 
 <br>
 

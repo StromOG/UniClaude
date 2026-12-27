@@ -2,12 +2,12 @@
 
 ## Module Layering & Contracts
 
-Import boundaries are enforced by [`tests/contracts/test_import_boundaries.py`](../tests/contracts/test_import_boundaries.py) and `pyrefly` strict mode (`0 diagnostics`):
+Import boundaries are enforced by clean layered architecture and `pyrefly` strict mode (`0 diagnostics`):
 
 ```text
 core        ──▶  (zero internal dependencies; atomic JSON, locks, quota, routing, ecosystem state)
   ▲
-config      ──▶  schema, provider catalog (61 providers), ManagedConfigStore (.env), smart key detection
+config      ──▶  schema, provider catalog (76 providers), ManagedConfigStore (.env), smart key detection
   ▲
 providers   ──▶  Anthropic / OpenAI / Responses / Gemini adapters, OAuth, official quota sync
   ▲

@@ -15,6 +15,6 @@ This document lists the maintainers and subsystem ownership areas for **Uni-Clau
 ## Attribution
 
 - **Uni-Claude**: Ecosystem architecture, `/uni-*` command engine, MCP server, pooled multi-key quota tracker, intelligent routing, Admin UI revamp, and silent auto-start.
-- **Upstream origin**: Originally forked from [Free Claude Code](https://github.com/Alishahryar1/free-claude-code) (`Copyright (c) 2026 Ali Khokhar`, licensed under `AGPL-3.0-only`). See [NOTICE](NOTICE) for full attribution.
+- **Upstream origin**: Originally forked from [Free Claude Code](https://github.com/Alishahryar1/free-claude-code) (`Copyright (c) 2026 Ali Khokhar`, licensed under `AGPL-3.0-only`). See [NOTICE](../NOTICE) for full attribution.
 
 For issue triage and release policies, see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

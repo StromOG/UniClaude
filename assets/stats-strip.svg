@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 108" width="1120" height="108" role="img" aria-label="UniClaude Key Numbers">
+  <defs>
+    <style>
+      .card { fill: #121215; stroke: #27272a; stroke-width: 1.2; }
+      .num { font: 800 30px/1 'Inter', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.03em; }
+      .lbl { font: 600 11px/1 'JetBrains Mono', Consolas, monospace; fill: #a1a1aa; letter-spacing: 0.08em; text-transform: uppercase; }
+      .top { animation: glow 3.4s ease-in-out infinite; }
+      .d2 { animation-delay: 0.6s; }
+      .d3 { animation-delay: 1.2s; }
+      .d4 { animation-delay: 1.8s; }
+      .d5 { animation-delay: 2.4s; }
+      @keyframes glow {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) { .top { animation: none; opacity: 1; } }
+    </style>
+  </defs>
+
+  <!-- 1: 76 Providers -->
+  <rect class="card" x="0" y="4" width="208" height="98" rx="16"/>
+  <rect class="top" x="24" y="4" width="160" height="3" rx="1.5" fill="#f43f5e"/>
+  <text class="num" x="104" y="54" text-anchor="middle" fill="#fb7185">76</text>
+  <text class="lbl" x="104" y="80" text-anchor="middle">PROVIDERS</text>
+
+  <!-- 2: 4 Smart Tiers -->
+  <rect class="card" x="228" y="4" width="208" height="98" rx="16"/>
+  <rect class="top d2" x="252" y="4" width="160" height="3" rx="1.5" fill="#a855f7"/>
+  <text class="num" x="332" y="54" text-anchor="middle" fill="#c4b5fd">4</text>
+  <text class="lbl" x="332" y="80" text-anchor="middle">SMART TIERS</text>
+
+  <!-- 3: 3+ Wire APIs -->
+  <rect class="card" x="456" y="4" width="208" height="98" rx="16"/>
+  <rect class="top d3" x="480" y="4" width="160" height="3" rx="1.5" fill="#06b6d4"/>
+  <text class="num" x="560" y="54" text-anchor="middle" fill="#67e8f9">3+</text>
+  <text class="lbl" x="560" y="80" text-anchor="middle">WIRE PROTOCOLS</text>
+
+  <!-- 4: 12 Agent Shims -->
+  <rect class="card" x="684" y="4" width="208" height="98" rx="16"/>
+  <rect class="top d4" x="708" y="4" width="160" height="3" rx="1.5" fill="#10b981"/>
+  <text class="num" x="788" y="54" text-anchor="middle" fill="#6ee7b7">12</text>
+  <text class="lbl" x="788" y="80" text-anchor="middle">AGENT SHIMS</text>
+
+  <!-- 5: 0 Tokens Local -->
+  <rect class="card" x="912" y="4" width="208" height="98" rx="16"/>
+  <rect class="top d5" x="936" y="4" width="160" height="3" rx="1.5" fill="#f59e0b"/>
+  <text class="num" x="1016" y="54" text-anchor="middle" fill="#fcd34d">0ms</text>
+  <text class="lbl" x="1016" y="80" text-anchor="middle">FAILOVER SKIP</text>
+</svg>

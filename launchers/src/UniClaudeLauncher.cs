@@ -1,6 +1,6 @@
 // Uni-Claude Native Windows Launcher (C# 5 / .NET 4.x compatible)
 // Modes (via EXE name or CLI flag):
-//   UniClaude-Studio.exe  (--app)     -> Silent daemon + chromeless native app window
+//   UniClaude.exe         (--app)     -> Silent daemon + chromeless native app window
 //   UniClaude-Silent.exe  (--silent)  -> Pure silent background daemon (zero window)
 //   UniClaude-Tray.exe    (--tray)    -> Native Windows system tray + quick popover
 //   --popover                         -> Compact floating quick popover window

@@ -728,7 +728,7 @@ class ApplicationRuntime:
         }
 
     async def request_server_stop(self) -> JsonObject:
-        """Close Uni-Claude Studio windows and schedule a graceful supervisor stop."""
+        """Close UniClaude windows and schedule a graceful supervisor stop."""
         _close_studio_windows()
         if self._stop_callback is None:
             return {
@@ -1598,7 +1598,7 @@ _LOG_LEVEL_ORDER = {
 
 
 def _close_studio_windows() -> None:
-    """Post WM_CLOSE to any top-level Uni-Claude Studio desktop window on Windows."""
+    """Post WM_CLOSE to any top-level UniClaude desktop window on Windows."""
     import ctypes
     import sys
     from ctypes import wintypes
@@ -1621,7 +1621,7 @@ def _close_studio_windows() -> None:
         user32.GetWindowTextW(hwnd, buf, length + 1)
         raw_title: object = getattr(buf, "value", "")
         title = raw_title.strip() if isinstance(raw_title, str) else ""
-        if title == "Uni-Claude Studio" or title.startswith("Uni-Claude —"):
+        if title in {"UniClaude", "Uni-Claude Studio"} or title.startswith(("UniClaude —", "Uni-Claude —")):
             user32.PostMessageW(hwnd, wm_close, 0, 0)
         return True
 

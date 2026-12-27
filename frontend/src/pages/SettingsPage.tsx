@@ -779,7 +779,7 @@ export default function SettingsPage() {
 
                 <SettingRow
                   title="Default Landing Page"
-                  description="Route opened automatically when you launch Uni-Claude Studio."
+                  description="Route opened automatically when you launch UniClaude."
                 >
                   <GlassSelect
                     value={prefs.landingPage}

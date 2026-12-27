@@ -1,23 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 12" width="1120" height="12" role="presentation">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 14" width="1120" height="14" role="presentation">
   <defs>
-    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="spec" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#f43f5e" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#f43f5e" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#a855f7" stop-opacity="0.95"/>
+      <stop offset="68%" stop-color="#06b6d4" stop-opacity="0.95"/>
+      <stop offset="85%" stop-color="#10b981" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
     </linearGradient>
     <style>
-      .pulse-line {
-        animation: slide 5.5s ease-in-out infinite;
+      .runner { animation: sweep 5.2s ease-in-out infinite; }
+      @keyframes sweep {
+        0%, 100% { transform: translateX(-280px); opacity: 0.45; }
+        50% { transform: translateX(280px); opacity: 1; }
       }
-      @keyframes slide {
-        0%, 100% { transform: translateX(-220px); opacity: 0.35; }
-        50% { transform: translateX(220px); opacity: 1; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .pulse-line { animation: none; }
-      }
+      @media (prefers-reduced-motion: reduce) { .runner { animation: none; } }
     </style>
   </defs>
-  <rect x="0" y="5.5" width="1120" height="1" fill="#27272a" opacity="0.75"/>
-  <rect class="pulse-line" x="340" y="5" width="440" height="2" rx="1" fill="url(#divGrad)"/>
+  <rect x="0" y="6.5" width="1120" height="1" fill="#27272a" opacity="0.8"/>
+  <rect class="runner" x="280" y="5.5" width="560" height="3" rx="1.5" fill="url(#spec)"/>
 </svg>
