@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uni-Claude Admin</title>
+    <link rel="icon" type="image/svg+xml" href="/admin/assets/__UC_VERSION__/app-icon.svg" />
+    <script src="/admin/assets/__UC_VERSION__/ui_customizer.js"></script>
+    <link rel="stylesheet" href="/admin/assets/__UC_VERSION__/admin.css" />
+    <link rel="stylesheet" href="/admin/assets/__UC_VERSION__/code_sessions.css" />
+    <link rel="stylesheet" href="/admin/assets/__UC_VERSION__/session_layout.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <a
+              class="brand-mark"
+              href="https://github.com/StromOG/UniClaude"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Uni-Claude on GitHub"
+            >
+              <img src="/admin/assets/__UC_VERSION__/app-icon.svg" alt="" />
+            </a>
+            <div class="brand-copy">
+              <h1>Uni-Claude</h1>
+              <p>Server Control · v__UC_VERSION__</p>
+            </div>
+          </div>
+          <button
+            id="sidebarToggle"
+            class="ghost-button icon-button sidebar-collapse-btn"
+            type="button"
+            title="Toggle compact sidebar"
+            aria-label="Toggle compact sidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <nav id="sectionNav" class="section-nav" aria-label="Admin views"></nav>
+
+        <div class="sidebar-footer">
+          <button id="commandPaletteTrigger" class="sidebar-utility-btn" type="button" title="Open Command Palette (Ctrl+K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <span class="sidebar-utility-label">Quick Command</span>
+            <kbd class="kbd-hint">Ctrl+K</kbd>
+          </button>
+          <div id="sidebarStatusPill" class="sidebar-status-pill" title="Server status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="sidebar-status-text">Connecting…</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="page-heading">
+            <h2 id="pageTitle">Providers</h2>
+            <span id="startupMessage" class="startup-message" role="status" hidden></span>
+          </div>
+          <div class="topbar-actions">
+            <button id="topbarActiveModelBtn" class="secondary-button topbar-chip topbar-model-chip" type="button" title="Switch active model or run /uni-* commands (Ctrl+K)">
+              <span class="active-model-dot" aria-hidden="true"></span>
+              <span id="topbarActiveModelText">Loading…</span>
+            </button>
+            <button id="topbarQuickSetupBtn" class="secondary-button topbar-chip" type="button" title="Paste API Key">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Add Key</span>
+            </button>
+            <button id="topbarCommandBtn" class="secondary-button topbar-chip" type="button" title="Command Palette (Ctrl+K)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <span>Search</span>
+              <kbd class="kbd-hint">Ctrl+K</kbd>
+            </button>
+            <button id="topbarThemeBtn" class="ghost-button icon-button" type="button" title="Cycle theme" aria-label="Cycle theme">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div id="adminViews" class="admin-views">
+          <section id="view-providers" class="admin-view active" data-view="providers">
+            <div id="providerToolbar" class="provider-toolbar" aria-label="Filter providers">
+              <div class="provider-search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+                </svg>
+                <input
+                  id="providerSearchInput"
+                  type="search"
+                  placeholder="Filter providers by name or ID…"
+                  aria-label="Filter providers"
+                  autocomplete="off"
+                  data-1p-ignore=""
+                  data-bwignore=""
+                  data-form-type="other"
+                />
+              </div>
+              <div id="providerFilterChips" class="filter-chips" role="group" aria-label="Provider categories"></div>
+              <select id="providerSortSelect" class="toolbar-select" aria-label="Sort providers">
+                <option value="default">Sort: Default</option>
+                <option value="configured">Sort: Ready first</option>
+                <option value="alpha">Sort: A–Z</option>
+              </select>
+              <span id="providerMatchCount" class="provider-match-count"></span>
+            </div>
+            <div id="providerSmartKeyBox" class="smart-key-box" aria-label="One-paste smart API key setup">
+              <div class="smart-key-row">
+                <div class="smart-key-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <input
+                    id="smartKeyInput"
+                    type="password"
+                    placeholder="Paste any API key (Groq, NVIDIA, OpenRouter, Claude, OpenAI, Gemini…) for instant auto-setup…"
+                    aria-label="Paste any API key"
+                    autocomplete="off"
+                    data-1p-ignore=""
+                    data-bwignore=""
+                    data-lpignore="true"
+                    data-form-type="other"
+                    spellcheck="false"
+                  />
+                  <span id="smartKeyDetectBadge" class="smart-detect-badge" hidden></span>
+                  <button id="smartKeyRevealBtn" class="ghost-button smart-inline-icon-btn" type="button" aria-label="Show or hide key" title="Show or hide key">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <button id="smartKeyPasteBtn" class="secondary-button smart-key-btn" type="button" title="Paste API key from clipboard">
+                  Paste
+                </button>
+                <button id="smartKeySubmitBtn" class="primary-button smart-key-btn" type="button">
+                  Quick Add Key
+                </button>
+                <button id="smartKeyWizardBtn" class="secondary-button smart-key-btn" type="button" title="Open Easy & Advanced API Key Setup Wizard">
+                  Setup Wizard
+                </button>
+              </div>
+              <div id="smartKeyResultStrip" class="smart-key-result" hidden></div>
+            </div>
+            <div id="providerGroups"></div>
+            <div
+              id="providersSections"
+              class="form-sections"
+              aria-label="Runtime configuration"
+            ></div>
+          </section>
+
+          <section id="view-overview" class="admin-view" data-view="overview" hidden>
+            <div id="overviewRoot" class="overview-root"></div>
+          </section>
+
+          <section id="view-quota" class="admin-view" data-view="quota" hidden>
+            <div id="quotaRoot" class="overview-root"></div>
+          </section>
+
+          <section id="view-model_config" class="admin-view" data-view="model_config" hidden>
+            <div id="modelConfigSubnav" class="view-subnav" role="tablist" aria-label="Model configuration categories"></div>
+            <div
+              id="modelConfigSections"
+              class="form-sections"
+              aria-label="Model configuration"
+            ></div>
+          </section>
+
+          <section id="view-messaging" class="admin-view" data-view="messaging" hidden>
+            <div id="messagingSubnav" class="view-subnav" role="tablist" aria-label="Messaging categories"></div>
+            <div
+              id="messagingSections"
+              class="form-sections"
+              aria-label="Messaging configuration"
+            ></div>
+          </section>
+
+          <section id="view-integrations" class="admin-view provider-grid" data-view="integrations" hidden>
+            <article class="provider-strip integration-card">
+              <div class="section-heading">
+                <div>
+                  <h3>VS Code Chat</h3>
+                  <p>Use Uni-Claude models in VS Code's built-in chat and agent mode.</p>
+                </div>
+              </div>
+              <p id="vscodeChatIntegrationMessage" class="message-area" role="status" hidden></p>
+              <div class="integration-actions">
+                <button id="openVSCodeChatIntegration" class="primary-button" type="button" aria-busy="true" disabled>Loading…</button>
+                <button id="retryVSCodeChatIntegration" class="secondary-button" type="button" hidden>Retry</button>
+              </div>
+            </article>
+            <dialog id="vscodeChatIntegrationDialog" class="integration-dialog" aria-labelledby="vscodeChatIntegrationTitle" aria-describedby="vscodeChatIntegrationDescription">
+              <div class="section-heading">
+                <h3 id="vscodeChatIntegrationTitle">VS Code Chat</h3>
+                <button id="closeVSCodeChatIntegration" class="ghost-button" type="button" aria-label="Close" autofocus>×</button>
+              </div>
+              <p id="vscodeChatIntegrationDescription">Add Uni-Claude models to VS Code Chat. Your selected models stay unchanged.</p>
+              <div class="integration-files">
+                <h4>Files to modify</h4>
+                <ul id="vscodeChatIntegrationFiles"></ul>
+              </div>
+              <button id="confirmVSCodeChatIntegration" class="primary-button" type="button">Connect</button>
+              <p id="vscodeChatIntegrationDialogMessage" class="message-area error" role="alert" hidden></p>
+            </dialog>
+            <article class="provider-strip integration-card">
+              <div class="section-heading">
+                <div>
+                  <h3>Claude Code in VS Code</h3>
+                  <p>Use Uni-Claude's models in the Claude Code extension for VS Code.</p>
+                </div>
+              </div>
+              <p id="claudeIntegrationMessage" class="message-area" role="status" hidden></p>
+              <button id="openClaudeIntegration" class="primary-button" type="button" aria-busy="true" disabled>Loading…</button>
+            </article>
+            <dialog id="claudeIntegrationDialog" class="integration-dialog" aria-labelledby="claudeIntegrationTitle" aria-describedby="claudeIntegrationDescription">
+              <div class="section-heading">
+                <h3 id="claudeIntegrationTitle">Claude Code in VS Code</h3>
+                <button id="closeClaudeIntegration" class="ghost-button" type="button" aria-label="Close" autofocus>×</button>
+              </div>
+              <p id="claudeIntegrationDescription">Will set Uni-Claude's URL and token, enable model discovery, skip VS Code login, and complete Claude onboarding.</p>
+              <div class="integration-files">
+                <strong>Files to modify</strong>
+                <ul id="claudeIntegrationFiles"></ul>
+              </div>
+              <button id="confirmClaudeIntegration" class="primary-button" type="button">Connect</button>
+              <p id="claudeIntegrationDialogMessage" class="message-area error" role="alert" hidden></p>
+            </dialog>
+            <article class="provider-strip integration-card">
+              <div class="section-heading">
+                <div>
+                  <h3>Claude Code onboarding</h3>
+                  <p>Complete Claude Code's first-time setup for this user.</p>
+                </div>
+              </div>
+              <p id="claudeOnboardingMessage" class="message-area" role="status" hidden></p>
+              <button id="openClaudeOnboarding" class="primary-button" type="button" aria-busy="true" disabled>Loading…</button>
+            </article>
+            <dialog id="claudeOnboardingDialog" class="integration-dialog" aria-labelledby="claudeOnboardingTitle" aria-describedby="claudeOnboardingDescription">
+              <div class="section-heading">
+                <h3 id="claudeOnboardingTitle">Claude Code onboarding</h3>
+                <button id="closeClaudeOnboarding" class="ghost-button" type="button" aria-label="Close" autofocus>×</button>
+              </div>
+              <p id="claudeOnboardingDescription">Mark Claude Code onboarding as completed for this user.</p>
+              <div class="integration-files">
+                <strong>Files to modify</strong>
+                <ul id="claudeOnboardingFiles"></ul>
+              </div>
+              <button id="confirmClaudeOnboarding" class="primary-button" type="button">Complete onboarding</button>
+              <p id="claudeOnboardingDialogMessage" class="message-area error" role="alert" hidden></p>
+            </dialog>
+            <article class="provider-strip integration-card">
+              <div class="section-heading">
+                <div>
+                  <h3>Codex in VS Code and App</h3>
+                  <p>Use Uni-Claude's models in the Codex VS Code extension and desktop app.</p>
+                </div>
+              </div>
+              <p id="codexIntegrationMessage" class="message-area" role="status" hidden></p>
+              <button id="openCodexIntegration" class="primary-button" type="button" aria-busy="true" disabled>Loading…</button>
+            </article>
+            <dialog id="codexIntegrationDialog" class="integration-dialog" aria-labelledby="codexIntegrationTitle" aria-describedby="codexIntegrationDescription">
+              <div class="section-heading">
+                <h3 id="codexIntegrationTitle">Codex in VS Code and App</h3>
+                <button id="closeCodexIntegration" class="ghost-button" type="button" aria-label="Close" autofocus>×</button>
+              </div>
+              <p id="codexIntegrationDescription">Configure Codex to use Uni-Claude. Your selected model stays unchanged.</p>
+              <div class="integration-files">
+                <strong>Files to modify</strong>
+                <ul id="codexIntegrationFiles"></ul>
+              </div>
+              <button id="confirmCodexIntegration" class="primary-button" type="button">Connect</button>
+              <p id="codexIntegrationDialogMessage" class="message-area error" role="alert" hidden></p>
+            </dialog>
+            <article class="provider-strip integration-card">
+              <div class="section-heading">
+                <div>
+                  <h3>Claude Code in JetBrains ACP</h3>
+                  <p>Use Uni-Claude's models in Claude Code through JetBrains ACP.</p>
+                </div>
+              </div>
+              <p id="jetBrainsIntegrationMessage" class="message-area" role="status" hidden></p>
+              <button id="openJetBrainsIntegration" class="primary-button" type="button" aria-busy="true" disabled>Loading…</button>
+            </article>
+            <dialog id="jetBrainsIntegrationDialog" class="integration-dialog" aria-labelledby="jetBrainsIntegrationTitle" aria-describedby="jetBrainsIntegrationDescription">
+              <div class="section-heading">
+                <h3 id="jetBrainsIntegrationTitle">Claude Code in JetBrains ACP</h3>
+                <button id="closeJetBrainsIntegration" class="ghost-button" type="button" aria-label="Close" autofocus>×</button>
+              </div>
+              <p id="jetBrainsIntegrationDescription">Route Claude Code in JetBrains through your Uni-Claude server.</p>
+              <div class="integration-files">
+                <strong>Files to modify</strong>
+                <ul id="jetBrainsIntegrationFiles"></ul>
+              </div>
+              <button id="confirmJetBrainsIntegration" class="primary-button" type="button">Connect</button>
+              <p id="jetBrainsIntegrationDialogMessage" class="message-area error" role="alert" hidden></p>
+            </dialog>
+            <article class="provider-strip integration-card">
+              <div class="section-heading">
+                <div>
+                  <h3>Claude Code in App</h3>
+                  <p>Use Uni-Claude's models in the Claude desktop app.</p>
+                </div>
+              </div>
+              <p id="claudeDesktopIntegrationMessage" class="message-area" role="status" hidden></p>
+              <button id="openClaudeDesktopIntegration" class="primary-button" type="button" aria-busy="true" disabled>Loading…</button>
+            </article>
+            <dialog id="claudeDesktopIntegrationDialog" class="integration-dialog" aria-labelledby="claudeDesktopIntegrationTitle" aria-describedby="claudeDesktopIntegrationDescription">
+              <div class="section-heading">
+                <h3 id="claudeDesktopIntegrationTitle">Claude Code in App</h3>
+                <button id="closeClaudeDesktopIntegration" class="ghost-button" type="button" aria-label="Close" autofocus>×</button>
+              </div>
+              <p id="claudeDesktopIntegrationDescription">Set Uni-Claude as Claude Desktop's gateway. Fully quit Claude Desktop before connecting, then reopen it.</p>
+              <div class="integration-files">
+                <strong>Files to modify</strong>
+                <ul id="claudeDesktopIntegrationFiles"></ul>
+              </div>
+              <button id="confirmClaudeDesktopIntegration" class="primary-button" type="button">Connect</button>
+              <p id="claudeDesktopIntegrationDialogMessage" class="message-area error" role="alert" hidden></p>
+            </dialog>
+            <article class="provider-strip integration-card">
+              <div class="section-heading">
+                <div>
+                  <h3>DeepSeek Harness Desktop</h3>
+                  <p>Use Uni-Claude's models in the DeepSeek Harness desktop app.</p>
+                </div>
+              </div>
+              <p id="dshDesktopIntegrationMessage" class="message-area" role="status" hidden></p>
+              <div class="integration-actions">
+                <button id="openDshDesktopIntegration" class="primary-button" type="button" aria-busy="true" disabled>Loading…</button>
+                <button id="retryDshDesktopIntegration" class="secondary-button" type="button" hidden>Retry update</button>
+              </div>
+            </article>
+            <dialog id="dshDesktopIntegrationDialog" class="integration-dialog" aria-labelledby="dshDesktopIntegrationTitle" aria-describedby="dshDesktopIntegrationDescription">
+              <div class="section-heading">
+                <h3 id="dshDesktopIntegrationTitle">DeepSeek Harness Desktop</h3>
+                <button id="closeDshDesktopIntegration" class="ghost-button" type="button" aria-label="Close" autofocus>×</button>
+              </div>
+              <p id="dshDesktopIntegrationDescription">Install and open DSH Desktop once, then connect Uni-Claude as the default for new sessions.</p>
+              <div class="integration-files">
+                <strong>Files to modify</strong>
+                <ul id="dshDesktopIntegrationFiles"></ul>
+              </div>
+              <button id="confirmDshDesktopIntegration" class="primary-button" type="button">Connect</button>
+              <p id="dshDesktopIntegrationDialogMessage" class="message-area error" role="alert" hidden></p>
+            </dialog>
+            <div id="integrationExtras" class="integration-extras"></div>
+          </section>
+
+          <section id="view-autostart" class="admin-view" data-view="autostart" hidden>
+            <div id="autostartRoot" class="overview-root"></div>
+          </section>
+
+          <section id="view-free_hub" class="admin-view" data-view="free_hub" hidden>
+            <div id="freeHubRoot" class="overview-root"></div>
+          </section>
+
+          <section id="view-code" class="admin-view" data-view="code" hidden>
+            <div id="codeRoot" class="code-root session-root" aria-live="off"></div>
+          </section>
+
+          <section id="view-diagnostics" class="admin-view" data-view="diagnostics" hidden>
+            <div id="diagnosticsPanel" class="diagnostics-panel"></div>
+            <div
+              id="diagnosticsSections"
+              class="form-sections"
+              aria-label="Diagnostics and smoke settings"
+            ></div>
+          </section>
+
+          <section id="view-logs" class="admin-view" data-view="logs" hidden>
+            <div id="logsRoot" class="logs-root"></div>
+          </section>
+
+          <section id="view-appearance" class="admin-view" data-view="appearance" hidden>
+            <div id="appearanceRoot" class="appearance-root"></div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="action-bar">
+        <div class="action-meta">
+          <strong id="dirtyState">No changes</strong>
+          <span id="configPath"></span>
+        </div>
+        <div id="messageArea" class="message-area"></div>
+        <div class="action-buttons">
+          <button id="applyButton" class="primary-button" type="button" disabled>Apply</button>
+        </div>
+      </footer>
+    </div>
+
+    <dialog id="providerDialog" class="integration-dialog provider-dialog" aria-labelledby="providerDialogTitle">
+      <div class="section-heading">
+        <h3 id="providerDialogTitle"></h3>
+        <button id="closeProviderDialog" class="ghost-button icon-button dialog-close-btn" type="button" aria-label="Close provider settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div id="providerDialogBody">
+        <div id="providerDialogModeTabs" class="view-subnav compact provider-modal-tabs" role="tablist" aria-label="Provider settings complexity">
+          <button type="button" role="tab" class="subnav-tab active" data-provider-tab="all" aria-selected="true">All Settings</button>
+          <button type="button" role="tab" class="subnav-tab" data-provider-tab="easy" aria-selected="false">Easy Setup</button>
+          <button type="button" role="tab" class="subnav-tab" data-provider-tab="advanced" aria-selected="false">Advanced</button>
+        </div>
+        <div id="providerDialogActions" class="provider-actions"></div>
+        <div id="providerDialogCheck" class="provider-check-result" role="status" hidden></div>
+        <div id="providerDialogAvailability" class="provider-availability-result" role="status" hidden></div>
+        <div id="providerFields" class="field-grid"></div>
+      </div>
+      <div id="providerMessage" class="message-area" role="status"></div>
+      <div class="provider-dialog-footer">
+        <button id="cancelProviderDialog" class="secondary-button" type="button">Cancel</button>
+        <button id="saveProvider" class="primary-button" type="button" disabled>Save</button>
+      </div>
+    </dialog>
+
+    <dialog id="commandPaletteDialog" class="command-palette-dialog" aria-label="Command palette">
+      <div class="command-palette-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <input
+          id="commandPaletteInput"
+          type="search"
+          placeholder="Jump to view, provider, or action…"
+          aria-label="Command palette search"
+          autocomplete="off"
+          data-1p-ignore=""
+          data-bwignore=""
+          data-form-type="other"
+        />
+        <button id="closeCommandPalette" class="ghost-button icon-button dialog-close-btn" type="button" aria-label="Close command palette">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div id="commandPaletteList" class="command-palette-list" role="listbox"></div>
+      <div class="command-palette-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>Enter</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </dialog>
+
+    <dialog id="ucConfirmDialog" class="integration-dialog uc-confirm-dialog" aria-labelledby="ucConfirmTitle" aria-describedby="ucConfirmDescription">
+      <div class="section-heading">
+        <h3 id="ucConfirmTitle">Confirm Action</h3>
+        <button id="ucConfirmClose" class="ghost-button icon-button dialog-close-btn" type="button" aria-label="Close confirmation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <p id="ucConfirmDescription" class="uc-confirm-desc"></p>
+      <div class="provider-dialog-footer">
+        <button id="ucConfirmCancel" class="secondary-button" type="button">Cancel</button>
+        <button id="ucConfirmAccept" class="primary-button" type="button">Confirm</button>
+      </div>
+    </dialog>
+
+      <div id="ucToastContainer" class="uc-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog id="smartKeyDialog" class="integration-dialog smart-key-dialog" aria-labelledby="smartKeyDialogTitle">
+      <div class="section-heading">
+        <div>
+          <h3 id="smartKeyDialogTitle">Smart API Key Setup</h3>
+          <p class="field-description">Paste any key for automatic provider matching, live verification, and routing placement.</p>
+        </div>
+        <button id="closeSmartKeyDialog" class="ghost-button icon-button dialog-close-btn" type="button" aria-label="Close API key setup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div id="smartKeyModalTabs" class="view-subnav compact" role="tablist" aria-label="Key setup mode">
+        <button id="smartKeyTabEasy" type="button" role="tab" class="subnav-tab active" data-smart-tab="easy" aria-selected="true">Easy Setup</button>
+        <button id="smartKeyTabAdvanced" type="button" role="tab" class="subnav-tab" data-smart-tab="advanced" aria-selected="false">Advanced Routing</button>
+      </div>
+      <div id="smartKeyEasyPane" class="smart-key-pane">
+        <div class="smart-key-modal-field">
+          <label for="smartKeyModalInput">API Key</label>
+          <div class="smart-key-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <input
+              id="smartKeyModalInput"
+              type="password"
+              placeholder="Paste key (pplx-, gsk_, nvapi-, sk-or-v1-, AIza, sk-ant-…)"
+              aria-label="Modal API key input"
+              autocomplete="off"
+              data-1p-ignore=""
+              data-bwignore=""
+              data-lpignore="true"
+              data-form-type="other"
+              spellcheck="false"
+            />
+            <span id="smartKeyModalBadge" class="smart-detect-badge" hidden></span>
+            <button id="smartKeyModalRevealBtn" class="ghost-button smart-inline-icon-btn" type="button" aria-label="Show or hide key" title="Show or hide key">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <div class="button-row" style="margin-top:8px;">
+            <button id="smartKeyModalPasteBtn" class="secondary-button smart-chip-btn" type="button">Paste from Clipboard</button>
+            <span id="smartKeyModalDetectHint" class="field-description">Auto-detection runs locally on paste — raw keys never leave your host.</span>
+          </div>
+        </div>
+        <div class="smart-key-options-grid">
+          <div class="field">
+            <label for="smartKeyProviderSelect">Provider Target</label>
+            <select id="smartKeyProviderSelect">
+              <option value="">Auto-detect from key format</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="smartKeyTierSelect">Assign Recommended Model</label>
+            <select id="smartKeyTierSelect">
+              <option value="auto">Auto (Promote Default if empty)</option>
+              <option value="default">Set as Primary Default (MODEL)</option>
+              <option value="fable">Assign to Fable Tier</option>
+              <option value="opus">Assign to Opus Tier</option>
+              <option value="sonnet">Assign to Sonnet Tier</option>
+              <option value="haiku">Assign to Haiku Tier</option>
+              <option value="none">Keep Existing Active Models</option>
+            </select>
+          </div>
+        </div>
+        <div class="smart-key-toggles">
+          <label class="smart-check-row">
+            <input id="smartKeyAddFallbackChk" type="checkbox" checked />
+            <span>Add recommended model to smart failover pool (<code>MODEL_FALLBACKS</code>)</span>
+          </label>
+          <label class="smart-check-row">
+            <input id="smartKeyEnableRoutingChk" type="checkbox" checked />
+            <span>Enable automatic key rotation &amp; cross-provider failover</span>
+          </label>
+        </div>
+        <div id="smartKeyModalStatus" class="smart-key-result" hidden></div>
+      </div>
+      <div id="smartKeyAdvancedPane" class="smart-key-pane" hidden>
+        <div class="smart-key-options-grid">
+          <div class="field">
+            <label for="smartKeyStrategySelect">Routing Strategy</label>
+            <select id="smartKeyStrategySelect">
+              <option value="balanced">Balanced (Quality + Headroom)</option>
+              <option value="quality_first">Quality First (Best Models)</option>
+              <option value="headroom_first">Headroom First (Least Congested)</option>
+              <option value="free_first">Free Tier First</option>
+              <option value="manual">Manual Strict Order</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="smartKeyHeadroomInput">Pre-emptive Switch Headroom (%)</label>
+            <input
+              id="smartKeyHeadroomInput"
+              type="number"
+              min="0"
+              max="80"
+              value="10"
+              autocomplete="off"
+              data-1p-ignore=""
+              data-bwignore=""
+              data-form-type="other"
+            />
+          </div>
+          <div class="field">
+            <label for="smartKeyMaxAttemptsInput">Failover Max Attempts</label>
+            <input
+              id="smartKeyMaxAttemptsInput"
+              type="number"
+              min="1"
+              max="16"
+              value="4"
+              autocomplete="off"
+              data-1p-ignore=""
+              data-bwignore=""
+              data-form-type="other"
+            />
+          </div>
+          <div class="field">
+            <label for="smartKeyReadTimeoutInput">Upstream Read Timeout (s)</label>
+            <input
+              id="smartKeyReadTimeoutInput"
+              type="number"
+              min="15"
+              max="600"
+              value="120"
+              autocomplete="off"
+              data-1p-ignore=""
+              data-bwignore=""
+              data-form-type="other"
+            />
+          </div>
+        </div>
+        <div class="smart-key-toggles">
+          <label class="smart-check-row">
+            <input id="smartKeyCrossFailoverChk" type="checkbox" checked />
+            <span>Failover across configured providers automatically when one is exhausted</span>
+          </label>
+        </div>
+      </div>
+      <div class="provider-dialog-footer">
+        <button id="cancelSmartKeyDialog" class="secondary-button" type="button">Cancel</button>
+        <button id="smartKeySaveRoutingBtn" class="secondary-button" type="button" hidden>Save Routing Preferences</button>
+        <button id="smartKeyModalSubmitBtn" class="primary-button" type="button">Save &amp; Verify Key</button>
+      </div>
+    </dialog>
+
+    <script src="/admin/assets/__UC_VERSION__/form_controls.js"></script>
+    <script src="/admin/assets/__UC_VERSION__/model_combobox.js"></script>
+    <script src="/admin/assets/__UC_VERSION__/api_key_editor.js"></script>
+    <script src="/admin/assets/__UC_VERSION__/session_ui.js"></script>
+    <script src="/admin/assets/__UC_VERSION__/code_sessions.js"></script>
+    <script src="/admin/assets/__UC_VERSION__/admin.js"></script>
+  </body>
+</html>

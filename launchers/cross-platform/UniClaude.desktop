@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Uni-Claude
+Comment=Start Uni-Claude AI Proxy & Admin Dashboard
+Exec=uni serve
+Terminal=false
+Categories=Development;Utility;
+StartupNotify=true

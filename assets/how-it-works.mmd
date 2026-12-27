@@ -1,0 +1,59 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Inter, ui-sans-serif, system-ui, Segoe UI, Arial", "background": "#0f0f0f", "primaryTextColor": "#f4f4f5", "lineColor": "#71717a"}}}%%
+flowchart LR
+    subgraph clients["AI Clients & Agents"]
+        claude["Claude Code / Desktop<br/>CLI · VS Code · JetBrains"]
+        codex["Codex / OpenCode / Pi<br/>Cline · Aider · Cursor"]
+        sdk["Any OpenAI / Anthropic SDK<br/>base_url: 127.0.0.1:8082"]
+    end
+
+    subgraph api["Unified Gateway APIs :8082"]
+        msgApi["Anthropic Messages<br/>/v1/messages · /v1/models"]
+        chatApi["OpenAI Chat<br/>/v1/chat/completions"]
+        respApi["OpenAI Responses<br/>/v1/responses"]
+    end
+
+    subgraph core["UniClaude Local Proxy & Engine"]
+        ui["UniClaude Web / Desktop UI<br/>Keys · Models · Groups · Vault · Analytics"]
+        cfg[("~/.uni-claude/<br/>.env · profiles · groups")]
+        vault[("Obsidian Vault RAG<br/>TF-IDF + [[Wikilinks]]")]
+        cache["Response Cache<br/>Exact-Match Zero-Token"]
+        router{"Smart Bandit Router<br/>Fable · Opus · Sonnet · Haiku"}
+        fallback["Cross-Provider Failover<br/>0ms skip on 429 / 402"]
+        norm["Protocol Normalizer<br/>SSE · Tools · Effort"]
+    end
+
+    subgraph providers["76+ Providers"]
+        vendors["Vendors (26)<br/>Anthropic · OpenAI · Gemini · Groq"]
+        relays["Relays (40)<br/>OpenRouter · NVIDIA NIM · Together"]
+        plans["Coding Plans (6)<br/>Copilot · Kimi Code · Cline Pass"]
+        local["Local (4)<br/>Ollama · LM Studio · vLLM · llama.cpp"]
+    end
+
+    claude --> msgApi
+    codex --> respApi
+    sdk --> chatApi
+    msgApi --> cache
+    chatApi --> cache
+    respApi --> cache
+    cache --> router
+    vault -->|"Compact Context"| router
+    ui --> cfg
+    cfg --> router
+    router --> fallback
+    fallback --> norm
+    norm --> vendors
+    norm --> relays
+    norm --> plans
+    norm --> local
+
+    classDef client fill:#1c1917,stroke:#f43f5e,stroke-width:1.5px,color:#f4f4f5;
+    classDef api fill:#18181b,stroke:#fb7185,stroke-width:1.5px,color:#fafafa;
+    classDef core fill:#18181b,stroke:#52525b,stroke-width:1.5px,color:#f4f4f5;
+    classDef store fill:#27151a,stroke:#e11d48,stroke-width:1.5px,color:#ffe4e6;
+    classDef provider fill:#141416,stroke:#3f3f46,stroke-width:1.5px,color:#e4e4e7;
+
+    class claude,codex,sdk client;
+    class msgApi,chatApi,respApi api;
+    class ui,cache,router,fallback,norm core;
+    class cfg,vault store;
+    class vendors,relays,plans,local provider;

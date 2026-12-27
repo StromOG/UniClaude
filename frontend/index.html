@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/admin/uc-logo.png?v=2" />
+    <title>UniClaude</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('uni-claude.ui-prefs');
+          var p = raw ? JSON.parse(raw) : {};
+          var isV4 = p.schemaVersion === 4;
+          var mode = isV4 && p.mode ? p.mode : 'dark';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.dataset.theme = isV4 && p.theme ? p.theme : 'carbon';
+          document.documentElement.dataset.accent = isV4 && p.accent ? p.accent : 'rose';
+          document.documentElement.dataset.density = isV4 && p.density ? p.density : 'comfortable';
+          document.documentElement.dataset.radius = isV4 && p.radius ? p.radius : 'rounded';
+          document.documentElement.dataset.motion = p.motion || 'smooth';
+          document.documentElement.dataset.contrast = isV4 && p.highContrast ? 'high' : 'normal';
+          var gm = isV4 ? (p.glassMode || (p.glass === false ? 'off' : 'off')) : 'off';
+          document.documentElement.dataset.glass = gm === 'off' ? 'off' : 'on';
+          document.documentElement.dataset.glassMode = gm;
+          document.documentElement.style.setProperty('--uc-glass-blur', (p.glassBlur || 22) + 'px');
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.dataset.theme = 'carbon';
+          document.documentElement.dataset.accent = 'rose';
+          document.documentElement.dataset.glass = 'off';
+          document.documentElement.dataset.glassMode = 'off';
+        }
+      })();
+    </script>
+    <style>
+      html, body { background: #0f0f0f; margin: 0; }
+      #uc-boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: radial-gradient(circle at 50% 42%, rgba(244, 63, 94, 0.12), #0f0f0f 52%);
+        transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #uc-boot-splash.uc-boot-done {
+        opacity: 0;
+        transform: scale(1.025);
+        pointer-events: none;
+      }
+      .uc-boot-mark {
+        position: relative;
+        width: 56px;
+        height: 56px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: rgba(24, 24, 27, 0.9);
+        border: 1px solid rgba(244, 63, 94, 0.32);
+        box-shadow: 0 0 40px rgba(244, 63, 94, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        animation: uc-boot-float 1.8s ease-in-out infinite;
+      }
+      .uc-boot-mark img { width: 32px; height: 32px; border-radius: 8px; }
+      .uc-boot-title {
+        font: 600 15px/1 system-ui, -apple-system, sans-serif;
+        letter-spacing: -0.02em;
+        color: #f4f4f5;
+      }
+      .uc-boot-track {
+        width: 156px;
+        height: 2px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+      }
+      .uc-boot-bar {
+        width: 45%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, #f43f5e, #fb7185, transparent);
+        animation: uc-boot-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      @keyframes uc-boot-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+      @keyframes uc-boot-slide {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(260%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .uc-boot-mark, .uc-boot-bar { animation: none; }
+        #uc-boot-splash { transition: opacity 0.15s ease; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="uc-boot-splash" aria-hidden="true">
+      <div class="uc-boot-mark">
+        <img src="/admin/uc-logo.png?v=2" alt="" />
+      </div>
+      <div class="uc-boot-title">UniClaude</div>
+      <div class="uc-boot-track"><div class="uc-boot-bar"></div></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

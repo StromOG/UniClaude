@@ -1,0 +1,15 @@
+Uni-Claude
+Copyright (c) 2026 Uni-Claude Contributors
+SPDX-License-Identifier: AGPL-3.0-only
+
+This software is licensed under the GNU Affero General Public License v3.0
+(AGPL-3.0-only). See the LICENSE file in the repository root for the full text.
+
+Upstream Attribution & Modification Notice (AGPL-3.0 Section 5a):
+- Original upstream work: Free Claude Code
+  Copyright (c) 2026 Ali Khokhar
+  Licensed under AGPL-3.0-only
+- Modified and expanded in 2026 as Uni-Claude with unified `/uni-*` slash
+  commands, model aliases, pooled multi-key quota tracking, intelligent
+  routing profiles, MCP server integration, revamped Web Admin UI, silent
+  background auto-start, and per-harness PATH shims.

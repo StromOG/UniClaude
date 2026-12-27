@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uni-Claude Quick Control</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0c0f;
+        --surface: #141418;
+        --surface-hover: #1b1b21;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #f4f4f6;
+        --muted: #9898a6;
+        --ok: #22c55e;
+        --accent: #e4e4e7;
+        --accent-ink: #09090b;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+        min-height: 100vh;
+        font-variant-numeric: tabular-nums;
+      }
+      .hdr { display: flex; align-items: center; justify-content: space-between; }
+      .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px rgba(34, 197, 94, 0.65); }
+      .badge { font-size: 11px; color: var(--muted); border: 1px solid var(--border); padding: 3px 8px; border-radius: 999px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        display: grid;
+        gap: 6px;
+      }
+      .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+      .value { font-size: 15px; font-weight: 700; color: var(--text); word-break: break-all; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .btn {
+        border: 1px solid var(--border);
+        background: var(--surface-hover);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.1s ease;
+        text-align: center;
+        text-decoration: none;
+      }
+      .btn:hover { background: #23232b; }
+      .btn:active { transform: scale(0.98); }
+      .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+      .btn.primary:hover { background: #ffffff; }
+      .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+      .toast { font-size: 11.5px; color: var(--ok); min-height: 16px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="hdr">
+      <div class="brand"><span class="dot" id="statusDot"></span>UniClaude</div>
+      <span class="badge" id="statusBadge">Connecting…</span>
+    </div>
+
+    <div class="card">
+      <span class="label">Active Model</span>
+      <div class="value mono" id="activeModel">Loading…</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <span class="label">Free Budget</span>
+        <div class="value" id="freeBudget">—</div>
+      </div>
+      <div class="card">
+        <span class="label">Cache Hits</span>
+        <div class="value" id="cacheHits">—</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <span class="label">Exact Response Cache</span>
+          <div class="mono" id="cacheState" style="margin-top:2px;color:var(--muted);">Checking…</div>
+        </div>
+        <button class="btn" id="toggleCacheBtn" type="button">Toggle</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="label">Unified OpenAI / Anthropic Endpoint</span>
+      <div class="mono" id="endpointText">http://127.0.0.1:8082/v1</div>
+      <button class="btn" id="copyEndpointBtn" type="button">Copy Base URL</button>
+    </div>
+
+    <div class="grid2">
+      <button class="btn primary" id="openStudioBtn" type="button">Open UniClaude</button>
+      <button class="btn" id="openFreeHubBtn" type="button">Open Free Hub</button>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const toast = (m) => { const el = document.getElementById("toast"); el.textContent = m; setTimeout(() => { if (el.textContent === m) el.textContent = ""; }, 2000); };
+      async function refresh() {
+        try {
+          const [st, free, cache] = await Promise.all([
+            fetch("/admin/api/status", { cache: "no-store" }).then((r) => r.json()),
+            fetch("/admin/api/free-tier", { cache: "no-store" }).then((r) => r.json()),
+            fetch("/admin/api/cache/stats", { cache: "no-store" }).then((r) => r.json()),
+          ]);
+          document.getElementById("statusBadge").textContent = "Live";
+          document.getElementById("activeModel").textContent = st.active_model || st.model || "auto";
+          document.getElementById("freeBudget").textContent = `~${free.active_monthly_tokens_millions || 0}M/mo`;
+          document.getElementById("cacheHits").textContent = `${cache.hit_rate_pct || 0}%`;
+          document.getElementById("cacheState").textContent = cache.enabled ? `ON · ${cache.tokens_saved || 0} tok saved` : "OFF · click to save tokens";
+          document.getElementById("toggleCacheBtn").textContent = cache.enabled ? "Turn Off" : "Turn On";
+          document.getElementById("toggleCacheBtn").dataset.enabled = String(Boolean(cache.enabled));
+          document.getElementById("endpointText").textContent = `${window.location.origin}/v1`;
+        } catch {
+          document.getElementById("statusBadge").textContent = "Offline";
+        }
+      }
+      document.getElementById("toggleCacheBtn").addEventListener("click", async (e) => {
+        const cur = e.currentTarget.dataset.enabled === "true";
+        await fetch("/admin/api/cache/configure", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ values: { enabled: !cur } }),
+        });
+        toast(!cur ? "Response cache enabled" : "Response cache paused");
+        await refresh();
+      });
+      document.getElementById("copyEndpointBtn").addEventListener("click", async () => {
+        const url = `${window.location.origin}/v1`;
+        try { await navigator.clipboard.writeText(url); toast("Copied " + url); } catch { toast("Copy failed"); }
+      });
+      document.getElementById("openStudioBtn").addEventListener("click", () => { window.open("/admin", "_blank", "noopener"); });
+      document.getElementById("openFreeHubBtn").addEventListener("click", () => { window.open("/admin/free_hub", "_blank", "noopener"); });
+      void refresh();
+      setInterval(refresh, 5000);
+    </script>
+  </body>
+</html>
