@@ -1568,5 +1568,45 @@ async def refresh_continue_integration(
     return _no_store(cur)
 
 
+@router.get("/admin/api/integrations/antigravity")
+async def antigravity_integration_status(
+    request: Request, services: ApiServices = Depends(get_services)
+):
+    require_loopback_admin(request)
+    return await _integration_response(
+        services.integrations.antigravity_desktop_status
+    )
+
+
+@router.post("/admin/api/integrations/antigravity/connect")
+async def connect_antigravity_integration(
+    request: Request, services: ApiServices = Depends(get_services)
+):
+    require_loopback_admin(request)
+    return await _integration_response(
+        services.integrations.connect_antigravity_desktop
+    )
+
+
+@router.post("/admin/api/integrations/antigravity/disconnect")
+async def disconnect_antigravity_integration(
+    request: Request, services: ApiServices = Depends(get_services)
+):
+    require_loopback_admin(request)
+    return await _integration_response(
+        services.integrations.disconnect_antigravity_desktop
+    )
+
+
+@router.post("/admin/api/integrations/antigravity/refresh")
+async def refresh_antigravity_integration(
+    request: Request, services: ApiServices = Depends(get_services)
+):
+    require_loopback_admin(request)
+    return await _integration_response(
+        services.integrations.refresh_antigravity_desktop
+    )
+
+
 def _no_store(payload: JsonValue) -> JSONResponse:
     return JSONResponse(payload, headers={"Cache-Control": "no-store"})

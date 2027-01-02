@@ -25,6 +25,7 @@ from uni_claude.core.async_rwlock import AsyncReadWriteLock
 from uni_claude.core.async_tasks import run_sync_owned
 from uni_claude.core.json_types import JsonObject
 from uni_claude.harnesses import (
+    antigravity_desktop_integration,
     claude_desktop_integration,
     claude_integration,
     claude_onboarding,
@@ -73,6 +74,7 @@ class IntegrationService:
         self._has_pending_restart = has_pending_restart
         self._claude_update = _IntegrationUpdate()
         self._desktop_update = _IntegrationUpdate()
+        self._antigravity_update = _IntegrationUpdate()
         self._codex_update = _IntegrationUpdate()
         self._jetbrains_update = _IntegrationUpdate()
         self._vscode_update = _IntegrationUpdate()
@@ -90,6 +92,7 @@ class IntegrationService:
             "vscode-chat": self._vscode_update,
             "claude-vscode": self._claude_update,
             "claude-desktop": self._desktop_update,
+            "antigravity": self._antigravity_update,
             "dsh-desktop": self._dsh_update,
             "codex": self._codex_update,
             "jetbrains-acp": self._jetbrains_update,
@@ -103,6 +106,7 @@ class IntegrationService:
         await self.refresh_claude_vscode()
         await self.refresh_codex_integration()
         await self.refresh_claude_desktop()
+        await self.refresh_antigravity_desktop()
         await self.refresh_jetbrains_acp()
 
     def cancel_background_tasks(self) -> None:
@@ -593,6 +597,48 @@ class IntegrationService:
         return self._start_integration_update(
             self._desktop_update, partial(self._claude_desktop, "refresh")
         )
+
+    async def antigravity_desktop_status(self) -> JsonObject:
+        return await self._antigravity_desktop("status")
+
+    async def connect_antigravity_desktop(self) -> JsonObject:
+        return await self._antigravity_desktop("connect")
+
+    async def disconnect_antigravity_desktop(self) -> JsonObject:
+        return await self._antigravity_desktop("disconnect")
+
+    async def refresh_antigravity_desktop(self) -> JsonObject:
+        return self._start_integration_update(
+            self._antigravity_update, partial(self._antigravity_desktop, "refresh")
+        )
+
+    async def _antigravity_desktop(self, action: IntegrationAction) -> JsonObject:
+        def operate(url: str, token: str, ready: bool) -> JsonObject:
+            if action == "status":
+                return antigravity_desktop_integration.status()
+            if action == "disconnect":
+                return antigravity_desktop_integration.configure(
+                    url, token, None, False
+                )
+            catalog = read_model_catalog(self.provider_manager)
+            if action == "refresh":
+                return {
+                    "changed": antigravity_desktop_integration.refresh_connected(
+                        url, token, catalog
+                    )
+                }
+            return antigravity_desktop_integration.configure(url, token, catalog, True)
+
+        try:
+            return await self._run_integration(
+                self._antigravity_update, action, operate
+            )
+        except ValueError as exc:
+            raise InvalidRequestError(str(exc)) from None
+        except OSError:
+            raise ApplicationUnavailableError(
+                "Could not access Antigravity Desktop configuration files. Check permissions and retry."
+            ) from None
 
     async def _claude_desktop(self, action: IntegrationAction) -> JsonObject:
         def operate(url: str, token: str, ready: bool) -> JsonObject:

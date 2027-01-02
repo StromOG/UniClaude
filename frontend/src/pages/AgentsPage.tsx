@@ -36,13 +36,13 @@ interface IntegrationCardDef {
 const DESKTOP_INTEGRATIONS: IntegrationCardDef[] = [
   { id: 'claude-vscode', name: 'Claude Code (VS Code)', description: 'Route Claude Code extension through Uni-Claude.', apiPrefix: '/admin/api/integrations/claude-vscode', kind: 'Extension' },
   { id: 'claude-desktop', name: 'Claude Desktop', description: 'Connect Claude Desktop app with Uni-Claude MCP.', apiPrefix: '/admin/api/integrations/claude-desktop', kind: 'MCP' },
+  { id: 'antigravity', name: 'Antigravity Desktop', description: 'Connect Antigravity Desktop app (separate from IDE) with Uni-Claude models & MCP.', apiPrefix: '/admin/api/integrations/antigravity', kind: 'Desktop' },
   { id: 'vscode-chat', name: 'VS Code Chat', description: 'Register custom models inside VS Code Chat.', apiPrefix: '/admin/api/integrations/vscode-chat', kind: 'Editor' },
   { id: 'codex', name: 'Codex CLI', description: 'Wire OpenAI Codex CLI to the local proxy.', apiPrefix: '/admin/api/integrations/codex', kind: 'CLI' },
   { id: 'jetbrains-acp', name: 'JetBrains ACP', description: 'Configure IntelliJ, PyCharm, and WebStorm ACP.', apiPrefix: '/admin/api/integrations/jetbrains-acp', kind: 'IDE' },
   { id: 'dsh-desktop', name: 'DeepSeek Harness', description: 'Connect DeepSeek Harness Desktop seamlessly.', apiPrefix: '/admin/api/integrations/dsh-desktop', kind: 'Desktop' },
   { id: 'cursor', name: 'Cursor MCP', description: 'Add Uni-Claude MCP server to Cursor settings.', apiPrefix: '/admin/api/integrations/cursor', kind: 'MCP' },
   { id: 'windsurf', name: 'Windsurf MCP', description: 'Add Uni-Claude MCP server to Windsurf IDE.', apiPrefix: '/admin/api/integrations/windsurf', kind: 'MCP' },
-  { id: 'continue', name: 'Continue.dev', description: 'Wire OpenAI-compatible proxy into Continue models.', apiPrefix: '/admin/api/integrations/continue', kind: 'Editor' },
 ]
 
 const QUICK_COMMANDS = [
